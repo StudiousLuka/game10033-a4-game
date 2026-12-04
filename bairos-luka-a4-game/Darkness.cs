@@ -10,7 +10,15 @@ namespace MohawkGame2D
         {
             Draw.SetLineSize(0);
             Draw.SetFillColor(0);
-            Draw.Rectangle(0, 0, 20, 20);
+            for (int y = 0; y < 600; y += 20)
+            {
+                for (int x = 0; x < 800; x += 20)
+                {
+                    Draw.Rectangle(x, y, 20, 20);
+                }
+            }
+
+
         }
     }
 }
