@@ -17,7 +17,6 @@ namespace MohawkGame2D
         {
             // Draws black squares across the window
             Draw.SetLineSize(0);
-            Draw.SetFillColor(0);
             for (int y = 0; y < 600; y += 20) // y position
             {
                 for (int x = 0; x < 800; x += 20) // x position
@@ -33,6 +32,16 @@ namespace MohawkGame2D
 
                     // Checking for collision
                     colliding = (darkX * darkX + darkY * darkY) <= (lightRadius * lightRadius);
+
+                    // Makes darkness squares transparent when the flashlight is touching
+                    if (colliding)
+                    {
+                        Draw.SetFillColor(0, 0);
+                    }
+                    else
+                    {
+                        Draw.SetFillColor(0, 255);
+                    }
 
                     // This makes the squares appear
                     Draw.Rectangle(x, y, 20, 20);

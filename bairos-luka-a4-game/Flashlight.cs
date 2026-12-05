@@ -9,13 +9,13 @@ namespace MohawkGame2D
         // Flashlight position variables
         public float x;
         public float y;
-        public float radius = 80;
+        public float radius = 60;
 
         public void Update()
         {
             // Draw flashlight circle
             Draw.SetLineSize(0);
-            Draw.SetFillColor(255);
+            Draw.SetFillColor(255, 0);
             Draw.Circle(x, y, radius);
         }
 
