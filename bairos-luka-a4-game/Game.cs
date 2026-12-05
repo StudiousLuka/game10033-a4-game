@@ -1,8 +1,6 @@
-﻿// Include the namespaces (code libraries) you need below.
-using System;
+﻿using System;
 using System.Numerics;
 
-// The namespace your code is in.
 namespace MohawkGame2D
 {
     public class Game
@@ -19,11 +17,13 @@ namespace MohawkGame2D
         public void Update()
         {
             Window.ClearBackground(Color.Blue);
-            darkness.Update();
 
             // Flashlight controller
             flashlight.x = Input.GetMouseX();
             flashlight.y = Input.GetMouseY();
+
+            darkness.Update(flashlight.x, flashlight.y, flashlight.radius); // Tells variables in Darkness.cs what to do
+            
             flashlight.Update();
             
         }

@@ -6,7 +6,14 @@ namespace MohawkGame2D
 {
     public class Darkness
     {
-        public void Update()
+        // Collision variables
+        float darkX;
+        float darkY;
+        float closestX;
+        float closestY;
+        bool colliding;
+
+        public void Update(float lightX, float lightY, float lightRadius) // Variables in here get information from darkness.Update in Game.cs
         {
             // Draws black squares across the window
             Draw.SetLineSize(0);
@@ -15,6 +22,19 @@ namespace MohawkGame2D
             {
                 for (int x = 0; x < 800; x += 20) // x position
                 {
+                    // Collision detection
+                    // Find the closest point on each square to the flashlight
+                    closestX = Math.Clamp(lightX, x, x + 20);
+                    closestY = Math.Clamp(lightY, y, y + 20);
+
+                    // Calculate the distance between two points
+                    darkX = lightX - closestX;
+                    darkY = lightY - closestY;
+
+                    // Checking for collision
+                    colliding = (darkX * darkX + darkY * darkY) <= (lightRadius * lightRadius);
+
+                    // This makes the squares appear
                     Draw.Rectangle(x, y, 20, 20);
                 }
             }
