@@ -17,14 +17,14 @@ namespace MohawkGame2D
         {
             // Draws black squares across the window
             Draw.SetLineSize(0);
-            for (int y = 0; y < 600; y += 20) // y position
+            for (int y = 0; y < 600; y += 10) // y position
             {
-                for (int x = 0; x < 800; x += 20) // x position
+                for (int x = 0; x < 800; x += 10) // x position
                 {
                     // Collision detection
                     // Find the closest point on each square to the flashlight
-                    closestX = Math.Clamp(lightX, x, x + 20);
-                    closestY = Math.Clamp(lightY, y, y + 20);
+                    closestX = Math.Clamp(lightX, x, x + 10);
+                    closestY = Math.Clamp(lightY, y, y + 10);
 
                     // Calculate the distance between two points
                     darkX = lightX - closestX;
@@ -44,7 +44,7 @@ namespace MohawkGame2D
                     }
 
                     // This makes the squares appear
-                    Draw.Rectangle(x, y, 20, 20);
+                    Draw.Rectangle(x, y, 10, 10);
                 }
             }
 
