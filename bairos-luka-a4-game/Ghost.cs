@@ -18,7 +18,7 @@ namespace MohawkGame2D
 
         public void Update(float lightX, float lightY) // Variables in here get information from ghost.Update in Game.cs
         {
-			// Increase timer
+			// Increase timer every second
 			timer += Time.DeltaTime;
 
 			// Check if timer is equal to interval, then resets it
@@ -48,7 +48,7 @@ namespace MohawkGame2D
 					if (ghostX * ghostX + ghostY * ghostY <= 80 * 80)
 					{
 
-						// Remove the clicked ghost and decrease the counter
+						// Remove the clicked ghost and decrease the counter to free up indexes
 						for (int j = i; j < counter - 1; j++)
 						{
 							x[j] = x[j + 1];
