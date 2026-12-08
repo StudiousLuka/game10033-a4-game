@@ -8,6 +8,14 @@ namespace MohawkGame2D
 	public class Ghost
 	{
 		// Variables
+		// Sprite
+		Texture2D sprite;
+
+        public Ghost()
+		{
+            sprite = Graphics.LoadTexture("../../../../assets/graphics/ghost.png");
+        }
+
 		// Position
 		float[] x = new float[100];
 		float[] y = new float[100];
@@ -79,7 +87,7 @@ namespace MohawkGame2D
 			Draw.SetFillColor(255);
 			for (int i = 0; i < counter; i++)
 			{
-				Draw.Circle(x[i], y[i], 20);
+				Graphics.Draw(sprite, x[i] - sprite.Width / 2, y[i] - sprite.Height / 2);
 			}
 
         }
