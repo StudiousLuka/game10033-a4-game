@@ -8,6 +8,7 @@ namespace MohawkGame2D
         // Classes
         Darkness darkness = new Darkness();
         Flashlight flashlight = new Flashlight();
+        Ghost ghost = new Ghost();
 
         public void Setup()
         {
@@ -21,6 +22,8 @@ namespace MohawkGame2D
             // Flashlight controller
             flashlight.x = Input.GetMouseX();
             flashlight.y = Input.GetMouseY();
+
+            ghost.Update();
 
             darkness.Update(flashlight.x, flashlight.y, flashlight.radius); // Tells variables in Darkness.cs what to do
             

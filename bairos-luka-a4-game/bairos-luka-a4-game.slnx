@@ -1,3 +1,6 @@
 <Solution>
+  <Folder Name="/Solution Items/">
+    <File Path="Ghost.cs" />
+  </Folder>
   <Project Path="bairos-luka-a4-game.csproj" />
 </Solution>
