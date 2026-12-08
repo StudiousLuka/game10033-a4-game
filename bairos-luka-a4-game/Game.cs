@@ -53,7 +53,7 @@ namespace MohawkGame2D
             Vector2 position = Vector2.Zero;
             Graphics.Draw(bg, position);
 
-            if (ghost.Counter >= 10) // Game over condition
+            if (ghost.Counter >= 6) // Game over condition
             {
                 AddHighScore(score); // Saves new high score upon game over
                 gameOver = true;
