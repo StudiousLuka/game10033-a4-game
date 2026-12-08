@@ -23,7 +23,7 @@ namespace MohawkGame2D
             flashlight.x = Input.GetMouseX();
             flashlight.y = Input.GetMouseY();
 
-            ghost.Update();
+            ghost.Update(flashlight.x, flashlight.y);
 
             darkness.Update(flashlight.x, flashlight.y, flashlight.radius); // Tells variables in Darkness.cs what to do
             

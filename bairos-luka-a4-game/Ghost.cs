@@ -16,7 +16,7 @@ namespace MohawkGame2D
 		float interval = 3;
 		int counter = 0;
 
-        public void Update()
+        public void Update(float lightX, float lightY) // Variables in here get information from ghost.Update in Game.cs
         {
 			// Increase timer
 			timer += Time.DeltaTime;
@@ -33,6 +33,33 @@ namespace MohawkGame2D
 				// Increase counter to count how many have spawned
 				counter++;
 			}
+
+			// Check for mouse click
+			if (Input.IsMouseButtonPressed(MouseButton.Left))
+			{
+				// Check every single ghost
+				for (int i = 0; i < counter; i++)
+				{
+					// Calculate the distance between the flashlight and a ghost
+					float ghostX = lightX - x[i];
+                    float ghostY = lightY - y[i];
+
+					// Check if the flashlight is colliding with a ghost
+					if (ghostX * ghostX + ghostY * ghostY <= 80 * 80)
+					{
+
+						// Remove the clicked ghost and decrease the counter
+						for (int j = i; j < counter - 1; j++)
+						{
+							x[j] = x[j + 1];
+							y[j] = y[j + 1];
+                        }
+						counter--;
+						i--;
+					}
+                }
+			}
+
             // Draw ghost at the picked position
 			Draw.SetLineSize(0);
 			Draw.SetFillColor(255);
