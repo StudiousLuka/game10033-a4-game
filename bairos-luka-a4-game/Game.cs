@@ -48,7 +48,10 @@ namespace MohawkGame2D
 
         public void Update()
         {
-            Window.ClearBackground(Color.Blue);
+            // Load spooky background
+            Texture2D bg = Graphics.LoadTexture("../../../../assets/graphics/bg.png");
+            Vector2 position = Vector2.Zero;
+            Graphics.Draw(bg, position);
 
             if (ghost.Counter >= 10) // Game over condition
             {
@@ -86,6 +89,10 @@ namespace MohawkGame2D
             // If the game is over, show the game over screen
             else
             {
+                // Darken background
+                Draw.SetFillColor(0, 120);
+                Draw.Rectangle(0, 0, 800, 600);
+
                 // Game over text
                 Text.Size = 50;
                 Text.Color = Color.Red;

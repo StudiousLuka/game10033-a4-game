@@ -14,7 +14,7 @@ namespace MohawkGame2D
 
 		// Spawn timing
 		float timer = 0;
-		float interval = 1;
+		float interval = 3;
 		int counter = 0;
 
 		// Translates the counter integeer so Game.cs can use it
