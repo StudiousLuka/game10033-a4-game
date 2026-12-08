@@ -14,6 +14,9 @@ namespace MohawkGame2D
         int score = 0;
         float scoreTimer = 0;
 
+        // High score array
+        int[] highScore = new int[10];
+
         // Game Over bool
         bool gameOver = false;
 
@@ -22,13 +25,34 @@ namespace MohawkGame2D
             Window.SetSize(800, 600);
         }
 
+        // Keep track of high scores
+        public void AddHighScore(int newScore)
+        {
+            // Free up high score index when a higher score takes the place of one
+            for (int i = 0; i < 10; i++)
+            {
+                if (newScore > highScore[i])
+                {
+                    for (int j = 9; j > i; j--)
+                    {
+                        highScore[j] = highScore[j - 1];
+                    }
+
+                    // Insert new high score
+                    highScore[i] = newScore;
+
+                    break;
+                }
+            }
+        }
+
         public void Update()
         {
             Window.ClearBackground(Color.Blue);
 
-            // Game over condition
-            if (ghost.Counter >= 10)
+            if (ghost.Counter >= 10) // Game over condition
             {
+                AddHighScore(score); // Saves new high score upon game over
                 gameOver = true;
             }
 
@@ -65,18 +89,29 @@ namespace MohawkGame2D
                 // Game over text
                 Text.Size = 50;
                 Text.Color = Color.Red;
-                Text.Draw("GAME OVER", 275, 230);
+                Text.Draw("GAME OVER", 275, 60);
+
+                // High scores leaderboard
+                Text.Size = 20;
+                Text.Color = Color.Yellow;
+                Text.Draw("HIGHSCORES", 275, 100);
+
+                // Draws list of high scores
+                for (int i = 0; i < 10; i++)
+                {
+                    Text.Draw((i + 1) + ". " + highScore[i], 275, 130 + (i * 30));
+                }
 
                 // Retry button
                 Draw.SetFillColor(Color.Green);
-                Draw.Rectangle(325, 330, 150, 60);
+                Draw.Rectangle(325, 430, 150, 60);
 
                 // Check if the retry button is clicked
                 if (Input.IsMouseButtonPressed(MouseButton.Left))
                 {
                     int mouseX = Input.GetMouseX();
                     int mouseY = Input.GetMouseY();
-                    if (mouseX >= 325 && mouseX <= 475 && mouseY >= 330 && mouseY <= 390)
+                    if (mouseX >= 325 && mouseX <= 475 && mouseY >= 330 && mouseY <= 490)
                     {
                         // Restart the game
                         gameOver = false;
