@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Security.Cryptography.X509Certificates;
 using System.Text;
 
 namespace MohawkGame2D
@@ -11,12 +12,25 @@ namespace MohawkGame2D
 		float[] x = new float[100];
 		float[] y = new float[100];
 
-		// Spawn Timing
+		// Spawn timing
 		float timer = 0;
 		float interval = 3;
 		int counter = 0;
 
-        public void Update(float lightX, float lightY) // Variables in here get information from ghost.Update in Game.cs
+		// Translates the counter integeer so Game.cs can use it
+        public int Counter
+		{
+			get { return counter; }
+		}
+
+		// Reset the counter and timer to 0 when game over becomes true in Game.cs
+		public void Reset()
+		{
+			counter = 0;
+			timer = 0;
+		}
+
+		public void Update(float lightX, float lightY) // Variables in here get information from ghost.Update in Game.cs
         {
 			// Increase timer every second
 			timer += Time.DeltaTime;
