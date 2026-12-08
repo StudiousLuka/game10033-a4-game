@@ -49,8 +49,8 @@ namespace MohawkGame2D
 				timer = 0;
 
 				// Pick a random position whenever the timer resets
-				x[counter] = Random.Integer(0, 800);
-				y[counter] = Random.Integer(0, 600);
+				x[counter] = Random.Integer(20, 780);
+				y[counter] = Random.Integer(20, 580);
 
 				// Increase counter to count how many have spawned
 				counter++;

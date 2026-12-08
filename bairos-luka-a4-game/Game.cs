@@ -53,6 +53,13 @@ namespace MohawkGame2D
             Vector2 position = Vector2.Zero;
             Graphics.Draw(bg, position);
 
+            // Load spooky music
+            Music bgm = Audio.LoadMusic("../../../../assets/audio/bgm.ogg");
+            if (Audio.IsPlaying(bgm) == false)
+            {
+                Audio.Play(bgm);
+            }
+
             if (ghost.Counter >= 6) // Game over condition
             {
                 AddHighScore(score); // Saves new high score upon game over

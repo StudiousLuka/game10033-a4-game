@@ -9,7 +9,7 @@ namespace MohawkGame2D
         // Flashlight position variables
         public float x;
         public float y;
-        public float radius = 60;
+        public float radius = 70;
 
         public void Update()
         {
