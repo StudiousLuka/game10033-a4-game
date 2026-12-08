@@ -5,6 +5,8 @@ namespace MohawkGame2D
 {
     public class Game
     {
+        // Load font
+        Font eightBit = Text.LoadFont("../../../../assets/fonts/8bitoperator_jve.ttf");
         // Classes
         Darkness darkness = new Darkness();
         Flashlight flashlight = new Flashlight();
@@ -60,7 +62,7 @@ namespace MohawkGame2D
                 Audio.Play(bgm);
             }
 
-            if (ghost.Counter >= 6) // Game over condition
+            if (ghost.Counter >= 1) // Game over condition
             {
                 AddHighScore(score); // Saves new high score upon game over
                 gameOver = true;
@@ -88,6 +90,7 @@ namespace MohawkGame2D
                 flashlight.Update();
 
                 // Display score on-screen
+                Text.Font = eightBit;
                 Text.Size = 30;
                 Text.Color = Color.Yellow;
                 Text.Draw("" + score, 10, 565);
@@ -101,24 +104,25 @@ namespace MohawkGame2D
                 Draw.Rectangle(0, 0, 800, 600);
 
                 // Game over text
-                Text.Size = 50;
+                Text.Font = eightBit;
+                Text.Size = 70;
                 Text.Color = Color.Red;
-                Text.Draw("GAME OVER", 275, 60);
+                Text.Draw("GAME OVER", 275, 40);
 
                 // High scores leaderboard
                 Text.Size = 20;
                 Text.Color = Color.Yellow;
-                Text.Draw("HIGHSCORES", 275, 100);
+                Text.Draw("HIGHSCORES", 300, 120);
 
                 // Draws list of high scores
                 for (int i = 0; i < 10; i++)
                 {
-                    Text.Draw((i + 1) + ". " + highScore[i], 275, 130 + (i * 30));
+                    Text.Draw((i + 1) + ". " + highScore[i], 300, 140 + (i * 30));
                 }
 
                 // Retry button
-                Draw.SetFillColor(Color.Green);
-                Draw.Rectangle(325, 430, 150, 60);
+                Texture2D retry = Graphics.LoadTexture("../../../../assets/graphics/retryButton.png");
+                Graphics.Draw(retry, 350, 450);
 
                 // Check if the retry button is clicked
                 if (Input.IsMouseButtonPressed(MouseButton.Left))
